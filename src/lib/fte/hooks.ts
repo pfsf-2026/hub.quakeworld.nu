@@ -8,7 +8,9 @@ import {
 import { usePolledState } from "@/hooks/use-polled-value";
 import { getAssetUrl } from "@/lib/cloudfront/assets";
 import { toggleFullscreen } from "@/utils/fullscreen";
+import { installAudioUnlock } from "./audio-unlock";
 import { FteController } from "./fte-controller";
+import { installTouchPositionFix } from "./touch-position";
 import type {
   FteAssets,
   FteCommandEvent,
@@ -43,6 +45,8 @@ export function useFteLoader({
   const [isEngineReady, setIsEngineReady] = useState(false);
 
   useEffect(() => {
+    installAudioUnlock();
+
     // a config saved by `cfg_save` (fte.cfg) runs after the hub config and overrides it
     // (e.g. stale cl_download_mapsrc). the hub persists its settings in hub_settings.cfg
     try {
@@ -62,7 +66,10 @@ export function useFteLoader({
         ...(startCommand ? `+${startCommand}`.split(" ") : []),
       ],
       files: assets,
-      onFteReady: () => setIsEngineReady(true),
+      onFteReady: () => {
+        installTouchPositionFix();
+        setIsEngineReady(true);
+      },
       onHubRequest: (name) => {
         if (name === "fullscreen") {
           toggleFullscreen("ftePlayer");
