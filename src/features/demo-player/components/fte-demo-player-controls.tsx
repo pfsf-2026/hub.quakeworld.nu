@@ -37,9 +37,10 @@ export const FteDemoPlayerControls = () => {
     <div
       className={clsx(
         "flex flex-wrap sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] transition-opacity duration-200 bg-black/60 justify-between items-center p-safe-area sm:[--p-safe-area-min:0.25rem]",
-        {
-          "opacity-0": !showClipEditor && isIdle,
-        },
+        // hidden: taps reach the engine below (e.g. player names in the hud switch pov)
+        !showClipEditor && isIdle
+          ? "opacity-0 pointer-events-none"
+          : "pointer-events-auto",
       )}
     >
       <div className="w-full mx-2 sm:col-span-3 sm:w-auto">

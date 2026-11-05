@@ -24,9 +24,8 @@ export function FteQtvPlayerControls() {
     <div
       className={clsx(
         "flex flex-wrap transition-opacity duration-200 bg-black/60 justify-between items-center p-safe-area sm:[--p-safe-area-min:0.25rem] sm:gap-y-2",
-        {
-          "opacity-0": isIdle,
-        },
+        // hidden: taps reach the engine below (e.g. player names in the hud switch pov)
+        isIdle ? "opacity-0 pointer-events-none" : "pointer-events-auto",
       )}
     >
       <div className="flex items-center">
